@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markdown Notes — offline notes with live preview</title>
+<meta name="description" content="A private notes app in your browser: write in Markdown with a live preview, organise with #tags, pin and search notes, and download them as .md files or one ZIP. Works offline.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Markdown Notes</h1><p>Write fast, find it later</p></header>
+<main class="app">
+<aside class="card">
+  <button class="primary" id="new" type="button" style="width:100%">+ New note</button>
+  <input id="q" type="search" placeholder="Search notes" aria-label="Search notes" style="width:100%;margin-top:.5rem">
+  <div class="tags" id="tags" style="margin-top:.5rem"></div>
+  <ul id="list"></ul>
+  <button type="button" id="zip" style="width:100%">Download all as ZIP</button>
+  <label class="btn" style="display:block;text-align:center;margin-top:.4rem">Import .md files<input type="file" id="imp" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple hidden></label>
+</aside>
+<section class="card">
+  <div class="row"><strong id="title" style="flex:1"></strong>
+    <label class="field">View<select id="mode"><option value="split">Write + preview</option><option value="edit-only">Write</option><option value="view-only">Preview</option></select></label>
+    <button type="button" id="pin">Pin</button><button type="button" id="dl">Download .md</button><button type="button" id="del">Delete</button></div>
+  <div class="panes" id="panes"><textarea id="ed" aria-label="Note text" spellcheck="true"></textarea><article id="view" aria-live="off"></article></div>
+  <p class="note" id="info"></p>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/markdown-notes">Source on GitHub</a> · MIT · Notes are saved in this browser only.</footer>
+<script src="md.js"></script><script src="vendor/zip.js"></script><script src="app.js"></script>
+</body></html>

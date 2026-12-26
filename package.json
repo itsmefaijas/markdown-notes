@@ -1,0 +1,1 @@
+{ "name": "markdown-notes", "version": "1.0.0", "private": true, "description": "Offline Markdown notes with live preview, tags, search and export", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
