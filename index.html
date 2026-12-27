@@ -17,18 +17,23 @@
 <main class="app">
 <aside class="card">
   <button class="primary" id="new" type="button" style="width:100%">+ New note</button>
+  <div class="row" style="margin-top:.4rem"><button type="button" id="daily" style="flex:1">📅 Today's note</button><select id="tplSel" aria-label="New note from a template" style="flex:1"><option value="">From template…</option><option value="meeting">Meeting notes</option><option value="todo">To-do list</option><option value="recipe">Recipe</option><option value="idea">Idea</option></select></div>
   <input id="q" type="search" placeholder="Search notes" aria-label="Search notes" style="width:100%;margin-top:.5rem">
+  <label class="field" style="margin-top:.4rem">Sort<select id="sort"><option value="updated">Last edited</option><option value="created">Newest first</option><option value="title">Title A–Z</option></select></label>
   <div class="tags" id="tags" style="margin-top:.5rem"></div>
   <ul id="list"></ul>
   <button type="button" id="zip" style="width:100%">Download all as ZIP</button>
   <label class="btn" style="display:block;text-align:center;margin-top:.4rem">Import .md files<input type="file" id="imp" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple hidden></label>
+  <details id="trashBox"><summary>Trash (<span id="trashN">0</span>)</summary><ul id="trash" class="trash"></ul><button type="button" id="emptyTrash">Empty trash</button></details>
 </aside>
 <section class="card">
   <div class="row"><strong id="title" style="flex:1"></strong>
     <label class="field">View<select id="mode"><option value="split">Write + preview</option><option value="edit-only">Write</option><option value="view-only">Preview</option></select></label>
-    <button type="button" id="pin">Pin</button><button type="button" id="dl">Download .md</button><button type="button" id="del">Delete</button></div>
+    <button type="button" id="pin">Pin</button><button type="button" id="dl">Download .md</button><button type="button" id="html">Download HTML</button><button type="button" id="prt">Print</button><button type="button" id="focusB" aria-pressed="false">Focus</button><button type="button" id="del">Delete</button></div>
+  <div class="tb" id="tb" role="toolbar" aria-label="Formatting"><button type="button" data-a="h" title="Heading">H</button><button type="button" data-a="b" title="Bold (Ctrl+B)"><b>B</b></button><button type="button" data-a="i" title="Italic (Ctrl+I)"><i>I</i></button><button type="button" data-a="s" title="Strikethrough"><del>S</del></button><button type="button" data-a="ul" title="Bullet list">• List</button><button type="button" data-a="ol" title="Numbered list">1. List</button><button type="button" data-a="task" title="Task">☐ Task</button><button type="button" data-a="link" title="Link (Ctrl+K)">🔗</button><button type="button" data-a="wiki" title="Link to another note">[[ ]]</button><button type="button" data-a="code" title="Code">&lt;/&gt;</button><button type="button" data-a="quote" title="Quote">❝</button><button type="button" data-a="table" title="Table">▦</button><button type="button" data-a="hr" title="Divider">―</button><button type="button" data-a="date" title="Insert today's date">📅</button><label class="field"><span>Text size <input type="range" id="fs" min="13" max="22" value="16"></span></label></div>
   <div class="panes" id="panes"><textarea id="ed" aria-label="Note text" spellcheck="true"></textarea><article id="view" aria-live="off"></article></div>
   <p class="note" id="info"></p>
+  <div class="side3"><div><h3>Outline</h3><ol id="outline" class="outline"></ol></div><div><h3>Linked from</h3><ul id="back" class="outline"></ul><p class="note small">Type [[Note title]] to link notes.</p></div><div><h3>Earlier versions</h3><select id="hist" aria-label="Earlier versions"><option value="">Pick a time…</option></select> <button type="button" id="restoreV">Restore</button></div></div>
 </section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/markdown-notes">Source on GitHub</a> · MIT · Notes are saved in this browser only. · <a href="https://github.com/itsmefaijas">More projects</a></footer>

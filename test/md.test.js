@@ -23,3 +23,22 @@ test('note helpers', () => {
   assert.deepEqual(MD.search(notes, '', '').map(n => n.text), ['c', 'b #x', 'a #x']);
   assert.deepEqual(MD.search(notes, '', 'x').map(n => n.text), ['b #x', 'a #x']); assert.deepEqual(MD.search(notes, 'A', '').map(n => n.text), ['a #x']);
 });
+test('interactive tasks, ids, wiki links', () => {
+  const t = '# Plan\n- [ ] one\n```\n- [ ] not a task\n```\n> - [x] two\n## Plan';
+  const h = MD.render(t, { tasks: true, ids: true, wiki: true }); assert.match(h, /<h1 id="plan">/); assert.match(h, /<h2 id="plan-2">/); assert.match(h, /data-task="0"/); assert.match(h, /data-task="1" checked/);
+  assert.deepEqual(MD.outline(t).map(x => x.id), ['plan', 'plan-2']);
+  assert.equal(MD.toggleTask(t, 1).split('\n')[5], '> - [ ] two'); assert.equal(MD.toggleTask(t, 0).split('\n')[1], '- [x] one');
+  assert.deepEqual(MD.taskCount(t), { done: 1, total: 2 });
+  assert.match(MD.render('see [[Shopping list]]', { wiki: true }), /<a href="#" class="wl" data-note="Shopping list">Shopping list<\/a>/);
+  assert.equal(MD.render('[[x]]'), '<p>[[x]]</p>');
+  const notes = [{ text: '# A\nsee [[B]]' }, { text: '# B\nhi' }, { text: '# C [[b]]' }];
+  assert.deepEqual(MD.backlinks(notes, 'B').length, 2); assert.equal(MD.findByTitle(notes, 'b').text, '# B\nhi');
+  assert.ok(!/<script/i.test(MD.render('[[<script>x</script>]]', { wiki: true })));
+});
+test('list continuation, stats, html, templates', () => {
+  assert.deepEqual(MD.continueList('- milk'), { next: '- ' }); assert.deepEqual(MD.continueList('  3. three'), { next: '  4. ' });
+  assert.deepEqual(MD.continueList('- [x] done'), { next: '- [ ] ' }); assert.deepEqual(MD.continueList('- '), { clear: true }); assert.equal(MD.continueList('plain'), null);
+  assert.deepEqual(MD.continueList('> quoted'), { next: '> ' });
+  assert.equal(MD.stats('a b c').minutes, 1); assert.match(MD.toHTML('# T\nx'), /<title>T<\/title>.*<h1 id="t">T<\/h1>/s);
+  assert.match(MD.fromTemplate('daily', '2026-12-27'), /^# 2026-12-27/);
+});

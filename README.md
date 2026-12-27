@@ -8,6 +8,15 @@ A private notes app that runs in your browser. Write in Markdown and see the for
 
 - Live preview: headings, bold, italic, strikethrough, code and code blocks, lists, task lists, quotes, tables, links and images
 - Safe preview: any raw HTML you type is shown as text and only http(s) and mailto links work
+- Formatting toolbar (headings, lists, tasks, links, code, quotes, tables, dividers, today's date) and Ctrl/Cmd + K for a link
+- Tick task boxes right in the preview; lists continue when you press Enter
+- Link notes with `[[Note title]]`: click to open (or create) the note, and see which notes link back
+- Outline of headings you can click, word count and reading time
+- Today's note in one click, plus templates for meetings, to-do lists, recipes and ideas
+- Earlier versions of each note (kept as you write, or with Ctrl/Cmd + S) that you can restore
+- Deleted notes go to a trash you can restore from for 30 days
+- Download a note as a styled HTML page, print it, focus mode and text size
+- Sort by last edited, newest or title
 - #tags (English, Arabic and Malayalam letters) become filters in the sidebar
 - Search, pin, delete; newest and pinned notes first
 - Ctrl/Cmd + B and Ctrl/Cmd + I for bold and italic
